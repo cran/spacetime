@@ -26,6 +26,7 @@
 \Issue{7}
 \Submitdate{2011-10-05}
 \Acceptdate{2012-09-26}
+\DOI{10.18637/jss.v051.i07}
 
 %\usepackage[OT1]{fontenc}
 
@@ -39,8 +40,6 @@
 \Shorttitle{\pkg{spacetime}: Spatio-Temporal Data in \proglang{R}}
 
 \author{
-\includegraphics[width=5cm]{ifgi-logo_int} \hspace{.5cm}
-\includegraphics[width=4cm]{logo52n} \\
 {\bf Edzer Pebesma} 
 %Institute for Geoinformatics\\
 %University of M\"{u}nster, Germany
@@ -53,11 +52,7 @@ University of M\"{u}nster\\
 Weseler Strasse 253\\
 48151 M\"{u}nster, Germany\\
 E-mail: \email{edzer.pebesma@uni-muenster.de}\\
-URL: \url{http://ifgi.uni-muenster.de/} \\ \\
-52{\textdegree}North Initiative for Geospatial Open Source Software GmbH\\
-Martin-Luther-King-Weg 24\\
-48155 Muenster, Germany\\
-URL: \url{http://www.52north.org/}
+URL: \url{https://www.uni-muenster.de/Geoinformatics/} \\ \\
 }
 
 \Abstract{
@@ -179,7 +174,8 @@ the different single-table formats with simple examples.
 Spatio-temporal data for which each location has data for each time
 can be provided in two so-called {\bf wide formats}. An example
 where a single column refers to a single moment or period in time is found
-in the North Carolina Sudden Infant Death Syndrome (sids) data set \citep{nc}
+in the North Carolina Sudden Infant Death Syndrome (sids) data set (see the
+vignette of package \code{spdep} on this dataset)
 available from package \pkg{sf},
 which is in the {\bf time-wide format}:
 <<>>=
@@ -521,13 +517,11 @@ To store temporal information, we chose to use objects of class
 over time using arbitrary aggregation functions, essentially
 deriving this from package \code{zoo} \citep{zeileis},
 \item It has a flexible syntax to select time periods that adheres to ISO
-8601\footnote{\url{http://en.wikipedia.org/wiki/ISO_8601}}.
+8601\footnote{\url{https://en.wikipedia.org/wiki/ISO_8601}}.
 \end{itemize}
 An overview of the different time classes in \proglang{R} is found
 in \cite{ripleyhornik}. Further advice on which classes to use is
-found in \cite{grothendieck}, or in the
-\href{https://cran.r-project.org/web/views/TimeSeries.html}{CRAN
-task view on time series analysis}.
+found in \cite{grothendieck}, or in the CRAN task view on time series analysis.
 
 For spatial interpolation, we used the classes deriving from \code{Spatial}
 in package \pkg{sp} \citep{pebesma,bivand} because
@@ -850,7 +844,7 @@ does not provide structures to attach these intervals to time
 series data. As \pkg{xts} does not support these times as index,
 \pkg{spacetime} does also not support it. 
 
-According to \href{http://en.wikipedia.org/wiki/ISO_8601}{ISO 8601:2004},
+According to \href{https://en.wikipedia.org/wiki/ISO_8601}{ISO 8601:2004},
 a time stamp like \code{2010-05} refers to {\em the full} month of May,
 2010, and so reflects a time {\em interval}. As a selection criterion, 
 \code{xts} will include everything inside the following interval:
@@ -1317,7 +1311,7 @@ if (require(cshapes, quietly = TRUE)) {
 @
 where two data bases are used, ``COW'' (correlates of war
 project\footnote{Correlates of War Project. 2008. State System
-Membership List, v2008.1. Online, \url{http://correlatesofwar.org/}})
+Membership List, v2008.1. Online, \url{https://correlatesofwar.org/}})
 and ``GW'' \cite{gleditsch}. The variables COWSMONTH and COWEMONTH
 denote the start month and end month, respectively, according to
 the COW data base.
@@ -1508,7 +1502,7 @@ valuable comments.
 
 \end{document}
 
-http://dna.fernuni-hagen.de/Lehre-offen/Kurse/1675/KE1.pdf :
+https://dna.fernuni-hagen.de/Lehre-offen/Kurse/1675/KE1.pdf :
 
 We now characterize application data with respect to their
 “shape” in this 3D space, obtaining the following categories:

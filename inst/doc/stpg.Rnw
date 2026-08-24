@@ -39,10 +39,6 @@ imagery), or many time steps are available (high resolution sensor
 data), or both. This vignette shows how data residing in a data
 base can be read into R using spatial or temporal selection.
 
-In case the commands are not evaluated because CRAN packages cannot
-access an external data base, a document with evaluated commands
-is found \href{http://pebesma.staff.ifgi.de/stpg.pdf}{here}.
-
 This vignette was run using the following libraries:
 <<eval=FALSE>>=
 library(RPostgreSQL)
@@ -56,9 +52,8 @@ library(spacetime)
 
 We will first set the characteristics of the database\footnote{It is
 assumed that the database is {\em spatially enabled}, i.e. it
-understands how simple features are stored. The standard for this
-from the open geospatial consortium is described
-\href{http://www.opengeospatial.org/standards/sfs}{here}.}
+understands how simple features are stored. }
+
 <<>>=
 dbname = "postgis"
 user = "edzer"
@@ -244,7 +239,6 @@ An alternative to access from R large, possibly massive
 spatio-temporal data bases for the case where the data base is
 accessible through a sensor observation
 service (SOS) is provided by the R package
-\href{https://cran.r-project.org/web/package=sos4R}{sos4R},
-which is also on CRAN.
+\href{https://cran.r-project.org/package=sos4R}{sos4R}.
 
 \end{document}

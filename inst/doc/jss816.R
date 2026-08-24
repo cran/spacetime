@@ -1,21 +1,21 @@
 ### R code from vignette source 'jss816.Rnw'
 
 ###################################################
-### code chunk number 1: jss816.Rnw:86-88
+### code chunk number 1: jss816.Rnw:81-83
 ###################################################
 options(prompt = "R> ", continue = "+  ", width = 70, useFancyQuotes = FALSE)
 set.seed(1331)
 
 
 ###################################################
-### code chunk number 2: jss816.Rnw:185-187
+### code chunk number 2: jss816.Rnw:181-183
 ###################################################
 if (require(foreign, quietly = TRUE) && require(sf, quietly = TRUE))
   read.dbf(system.file("shape/nc.dbf", package="sf"))[1:5,c(5,9:14)]
 
 
 ###################################################
-### code chunk number 3: jss816.Rnw:198-202
+### code chunk number 3: jss816.Rnw:194-198
 ###################################################
 if (require(gstat, quietly = TRUE)) {
   data("wind", package = "gstat")
@@ -24,7 +24,7 @@ if (require(gstat, quietly = TRUE)) {
 
 
 ###################################################
-### code chunk number 4: jss816.Rnw:216-220
+### code chunk number 4: jss816.Rnw:212-216
 ###################################################
 if (require(plm, quietly = TRUE)) {
   data("Produc", package = "plm")
@@ -33,7 +33,7 @@ if (require(plm, quietly = TRUE)) {
 
 
 ###################################################
-### code chunk number 5: jss816.Rnw:252-325
+### code chunk number 5: jss816.Rnw:248-321
 ###################################################
 opar = par()
 par(mfrow=c(2,2))
@@ -111,7 +111,7 @@ par(opar)
 
 
 ###################################################
-### code chunk number 6: jss816.Rnw:585-589
+### code chunk number 6: jss816.Rnw:579-583
 ###################################################
 sp = cbind(x = c(0,0,1), y = c(0,1,1))
 row.names(sp) = paste("point", 1:nrow(sp), sep="")
@@ -120,13 +120,13 @@ sp = SpatialPoints(sp)
 
 
 ###################################################
-### code chunk number 7: jss816.Rnw:593-594
+### code chunk number 7: jss816.Rnw:587-588
 ###################################################
 time = as.POSIXct("2010-08-05", tz = "GMT")+3600*(10:13)
 
 
 ###################################################
-### code chunk number 8: jss816.Rnw:597-601
+### code chunk number 8: jss816.Rnw:591-595
 ###################################################
 m = c(10,20,30) # means for each of the 3 point locations
 values = rnorm(length(sp)*length(time), mean = rep(m, 4))
@@ -135,38 +135,38 @@ mydata = data.frame(values = signif(values, 3), ID=IDs)
 
 
 ###################################################
-### code chunk number 9: jss816.Rnw:604-605
+### code chunk number 9: jss816.Rnw:598-599
 ###################################################
 library(spacetime)
 
 
 ###################################################
-### code chunk number 10: jss816.Rnw:607-609 (eval = FALSE)
+### code chunk number 10: jss816.Rnw:601-603 (eval = FALSE)
 ###################################################
 ## library(spacetime)
 ## stfdf = STFDF(sp, time, data = mydata)
 
 
 ###################################################
-### code chunk number 11: jss816.Rnw:614-615
+### code chunk number 11: jss816.Rnw:608-609
 ###################################################
 stfdf = STFDF(sp, time, mydata, time+60)
 
 
 ###################################################
-### code chunk number 12: jss816.Rnw:666-667 (eval = FALSE)
+### code chunk number 12: jss816.Rnw:660-661 (eval = FALSE)
 ###################################################
 ## air_quality[2:3, 1:10, "PM10"]
 
 
 ###################################################
-### code chunk number 13: jss816.Rnw:671-672 (eval = FALSE)
+### code chunk number 13: jss816.Rnw:665-666 (eval = FALSE)
 ###################################################
 ## air_quality[Germany, "2008::2009", "PM10"]
 
 
 ###################################################
-### code chunk number 14: jss816.Rnw:691-694
+### code chunk number 14: jss816.Rnw:685-688
 ###################################################
 xs1 = as(stfdf, "Spatial")
 class(xs1)
@@ -174,13 +174,13 @@ xs1
 
 
 ###################################################
-### code chunk number 15: jss816.Rnw:698-699
+### code chunk number 15: jss816.Rnw:692-693
 ###################################################
 attr(xs1, "time")
 
 
 ###################################################
-### code chunk number 16: jss816.Rnw:703-707
+### code chunk number 16: jss816.Rnw:697-701
 ###################################################
 x = as(stfdf, "STIDF")
 xs2 = as(x, "Spatial")
@@ -189,14 +189,14 @@ xs2[1:4,]
 
 
 ###################################################
-### code chunk number 17: jss816.Rnw:754-756 (eval = FALSE)
+### code chunk number 17: jss816.Rnw:748-750 (eval = FALSE)
 ###################################################
 ## scales=list(x=list(rot = 45))
 ## stplot(wind.data, mode = "xt", scales = scales, xlab = NULL)
 
 
 ###################################################
-### code chunk number 18: jss816.Rnw:804-815 (eval = FALSE)
+### code chunk number 18: jss816.Rnw:798-809 (eval = FALSE)
 ###################################################
 ## # code to create figure 5.
 ## library(lattice)
@@ -212,20 +212,20 @@ xs2[1:4,]
 
 
 ###################################################
-### code chunk number 19: jss816.Rnw:857-859
+### code chunk number 19: jss816.Rnw:851-853
 ###################################################
 library(xts)
 .parseISO8601('2010-05')
 
 
 ###################################################
-### code chunk number 20: jss816.Rnw:864-865
+### code chunk number 20: jss816.Rnw:858-859
 ###################################################
 .parseISO8601('2010-05-01T13:30/2010-05-01T13:39')
 
 
 ###################################################
-### code chunk number 21: jss816.Rnw:936-940
+### code chunk number 21: jss816.Rnw:930-934
 ###################################################
 if (require(sf, quietly = TRUE)) {
   fname = system.file("gpkg/nc.gpkg", package = "sf")[1]
@@ -234,14 +234,14 @@ if (require(sf, quietly = TRUE)) {
 
 
 ###################################################
-### code chunk number 22: jss816.Rnw:943-945
+### code chunk number 22: jss816.Rnw:937-939
 ###################################################
 time = as.POSIXct(c("1974-07-01", "1979-07-01"), tz = "GMT")
 endTime = as.POSIXct(c("1978-06-30", "1984-06-30"), tz = "GMT")
 
 
 ###################################################
-### code chunk number 23: jss816.Rnw:948-952
+### code chunk number 23: jss816.Rnw:942-946
 ###################################################
 data = data.frame(
 	BIR = c(nc$BIR74, nc$BIR79),
@@ -250,13 +250,13 @@ data = data.frame(
 
 
 ###################################################
-### code chunk number 24: jss816.Rnw:955-956
+### code chunk number 24: jss816.Rnw:949-950
 ###################################################
 nct = STFDF(sp = as(nc, "SpatialPolygons"), time, data, endTime)
 
 
 ###################################################
-### code chunk number 25: jss816.Rnw:965-971
+### code chunk number 25: jss816.Rnw:959-965
 ###################################################
 if (require(maps, quietly = TRUE)) {
  states.m <- map('state', plot=FALSE, fill=TRUE)
@@ -267,14 +267,14 @@ if (require(sf, quietly = TRUE))
 
 
 ###################################################
-### code chunk number 26: jss816.Rnw:974-976
+### code chunk number 26: jss816.Rnw:968-970
 ###################################################
 yrs = 1970:1986
 time = as.POSIXct(paste(yrs, "-01-01", sep=""), tz = "GMT")
 
 
 ###################################################
-### code chunk number 27: jss816.Rnw:979-982
+### code chunk number 27: jss816.Rnw:973-976
 ###################################################
 if (require(plm, quietly = TRUE)) {
  data("Produc")
@@ -282,7 +282,7 @@ if (require(plm, quietly = TRUE)) {
 
 
 ###################################################
-### code chunk number 28: jss816.Rnw:988-991
+### code chunk number 28: jss816.Rnw:982-985
 ###################################################
 if (require(plm, quietly = TRUE))
 # deselect District of Columbia, polygon 8, which is not present in Produc:
@@ -290,14 +290,14 @@ if (require(plm, quietly = TRUE))
 
 
 ###################################################
-### code chunk number 29: jss816.Rnw:993-995
+### code chunk number 29: jss816.Rnw:987-989
 ###################################################
 if (require(plm, quietly = TRUE) && require(RColorBrewer, quietly = TRUE))
   stplot(Produc.st[,,"unemp"], yrs, col.regions = brewer.pal(9, "YlOrRd"),cuts=9)
 
 
 ###################################################
-### code chunk number 30: jss816.Rnw:1018-1021
+### code chunk number 30: jss816.Rnw:1012-1015
 ###################################################
 if (require(plm, quietly = TRUE))
   zz <- plm(log(gsp) ~ log(pcap) + log(pc) + log(emp) + unemp, 
@@ -305,7 +305,7 @@ if (require(plm, quietly = TRUE))
 
 
 ###################################################
-### code chunk number 31: jss816.Rnw:1042-1049
+### code chunk number 31: jss816.Rnw:1036-1043
 ###################################################
 if (require(gstat, quietly = TRUE)) {
 data("wind")
@@ -317,7 +317,7 @@ proj4string(wind.loc) = "+proj=longlat +datum=WGS84"
 
 
 ###################################################
-### code chunk number 32: jss816.Rnw:1054-1061
+### code chunk number 32: jss816.Rnw:1048-1055
 ###################################################
 if (require(mapdata, quietly = TRUE)) {
 plot(wind.loc, xlim = c(-11,-5.4), ylim = c(51,55.5), axes=T, col="red",
@@ -329,7 +329,7 @@ text(coordinates(wind.loc), pos=1, label=wind.loc$Station, cex=.7)
 
 
 ###################################################
-### code chunk number 33: jss816.Rnw:1073-1076
+### code chunk number 33: jss816.Rnw:1067-1070
 ###################################################
 if (require(gstat, quietly = TRUE)) {
   wind[1:3,]
@@ -337,7 +337,7 @@ if (require(gstat, quietly = TRUE)) {
 
 
 ###################################################
-### code chunk number 34: jss816.Rnw:1080-1084
+### code chunk number 34: jss816.Rnw:1074-1078
 ###################################################
 if (require(gstat, quietly = TRUE)) {
 wind$time = ISOdate(wind$year+1900, wind$month, wind$day)
@@ -346,7 +346,7 @@ wind$jday = as.numeric(format(wind$time, '%j'))
 
 
 ###################################################
-### code chunk number 35: jss816.Rnw:1089-1098
+### code chunk number 35: jss816.Rnw:1083-1092
 ###################################################
 if (require(gstat, quietly = TRUE)) {
 stations = 4:15
@@ -360,7 +360,7 @@ velocities = apply(windsqrt, 2, function(x) { x - meanwind })
 
 
 ###################################################
-### code chunk number 36: jss816.Rnw:1103-1109
+### code chunk number 36: jss816.Rnw:1097-1103
 ###################################################
 if (require(gstat, quietly = TRUE)) {
 wind.loc = wind.loc[match(names(wind[4:15]), wind.loc$Code),]
@@ -371,7 +371,7 @@ pts = SpatialPoints(pts, CRS("+proj=longlat +datum=WGS84 +ellps=WGS84"))
 
 
 ###################################################
-### code chunk number 37: jss816.Rnw:1115-1118
+### code chunk number 37: jss816.Rnw:1109-1112
 ###################################################
 utm29 = "+proj=utm +zone=29 +datum=WGS84 +ellps=WGS84"
 pts.sfc = st_transform(st_as_sfc(pts), utm29)
@@ -379,7 +379,7 @@ pts = as(pts.sfc, "Spatial") # back to sp
 
 
 ###################################################
-### code chunk number 38: jss816.Rnw:1122-1127
+### code chunk number 38: jss816.Rnw:1116-1121
 ###################################################
 if (require(gstat, quietly = TRUE)) {
 wind.data = stConstruct(velocities, space = list(values = 1:ncol(velocities)), 
@@ -389,7 +389,7 @@ class(wind.data)
 
 
 ###################################################
-### code chunk number 39: jss816.Rnw:1130-1135
+### code chunk number 39: jss816.Rnw:1124-1129
 ###################################################
 if (require(sf, quietly = TRUE) && require(mapdata, quietly = TRUE)) {
   m.sf = st_as_sf(map("worldHires", xlim = c(-11.5,-6.0), ylim = c(51.3,55.0), plot=FALSE), fill = FALSE)
@@ -399,7 +399,7 @@ if (require(sf, quietly = TRUE) && require(mapdata, quietly = TRUE)) {
 
 
 ###################################################
-### code chunk number 40: jss816.Rnw:1138-1141
+### code chunk number 40: jss816.Rnw:1132-1135
 ###################################################
 if (require(gstat, quietly = TRUE))
   grd = SpatialPixels(SpatialPoints(makegrid(m, n = 300)),
@@ -407,14 +407,14 @@ if (require(gstat, quietly = TRUE))
 
 
 ###################################################
-### code chunk number 41: jss816.Rnw:1144-1146
+### code chunk number 41: jss816.Rnw:1138-1140
 ###################################################
 if (require(gstat, quietly = TRUE))
   wind.data = wind.data[, "1961-04"]
 
 
 ###################################################
-### code chunk number 42: jss816.Rnw:1150-1156
+### code chunk number 42: jss816.Rnw:1144-1150
 ###################################################
 if (require(gstat, quietly = TRUE)) {
 n = 10
@@ -425,7 +425,7 @@ pred.grd = STF(grd, tgrd)
 
 
 ###################################################
-### code chunk number 43: jss816.Rnw:1160-1166
+### code chunk number 43: jss816.Rnw:1154-1160
 ###################################################
 if (require(gstat, quietly = TRUE)) {
 v = vgmST("separable", space = vgm(1, "Exp", 750000), time = vgm(1, "Exp", 1.5 * 3600 * 24),
@@ -436,7 +436,7 @@ colnames(wind.ST@data) <- "sqrt_speed"
 
 
 ###################################################
-### code chunk number 44: jss816.Rnw:1172-1179 (eval = FALSE)
+### code chunk number 44: jss816.Rnw:1166-1173 (eval = FALSE)
 ###################################################
 ## if (require(gstat, quietly = TRUE)) {
 ## layout = list(list("sp.lines", m, col='grey'),
@@ -448,7 +448,7 @@ colnames(wind.ST@data) <- "sqrt_speed"
 
 
 ###################################################
-### code chunk number 45: jss816.Rnw:1182-1192
+### code chunk number 45: jss816.Rnw:1176-1186
 ###################################################
 pdf("wind.pdf", height=4.5)
 if (require(gstat, quietly = TRUE)) {
@@ -463,7 +463,7 @@ dev.off()
 
 
 ###################################################
-### code chunk number 46: jss816.Rnw:1195-1209
+### code chunk number 46: jss816.Rnw:1189-1203
 ###################################################
 pdf("windts.pdf", height = 4)
 if (require(gstat, quietly = TRUE)) {
@@ -482,7 +482,7 @@ dev.off()
 
 
 ###################################################
-### code chunk number 47: jss816.Rnw:1212-1219 (eval = FALSE)
+### code chunk number 47: jss816.Rnw:1206-1213 (eval = FALSE)
 ###################################################
 ## if (require(gstat, quietly = TRUE)) {
 ## pdf("hov.pdf")
@@ -494,28 +494,28 @@ dev.off()
 
 
 ###################################################
-### code chunk number 48: jss816.Rnw:1225-1227 (eval = FALSE)
+### code chunk number 48: jss816.Rnw:1219-1221 (eval = FALSE)
 ###################################################
 ## if (require(gstat, quietly = TRUE))
 ##   eof.data = eof(wind.data)
 
 
 ###################################################
-### code chunk number 49: jss816.Rnw:1230-1232
+### code chunk number 49: jss816.Rnw:1224-1226
 ###################################################
 if (require(gstat, quietly = TRUE))
   eof.int = eof(wind.ST)
 
 
 ###################################################
-### code chunk number 50: jss816.Rnw:1236-1238 (eval = FALSE)
+### code chunk number 50: jss816.Rnw:1230-1232 (eval = FALSE)
 ###################################################
 ## if (require(gstat, quietly = TRUE))
 ##   eof.xts = eof(wind.ST, "temporal")
 
 
 ###################################################
-### code chunk number 51: jss816.Rnw:1247-1253
+### code chunk number 51: jss816.Rnw:1241-1247
 ###################################################
 if (require(gstat, quietly = TRUE)) {
   print(spplot(eof.int[1:4], col.regions=bpy.colors(),
@@ -526,7 +526,7 @@ if (require(gstat, quietly = TRUE)) {
 
 
 ###################################################
-### code chunk number 52: jss816.Rnw:1270-1281
+### code chunk number 52: jss816.Rnw:1264-1275
 ###################################################
 if (require(adehabitatLT, quietly = TRUE)) {
 data("puechabonsp")
@@ -542,14 +542,14 @@ l2
 
 
 ###################################################
-### code chunk number 53: jss816.Rnw:1285-1287 (eval = FALSE)
+### code chunk number 53: jss816.Rnw:1279-1281 (eval = FALSE)
 ###################################################
 ## sttdf = as(l2, "STTDF")
 ## stplot(sttdf, by="time*id")
 
 
 ###################################################
-### code chunk number 54: jss816.Rnw:1293-1298
+### code chunk number 54: jss816.Rnw:1287-1292
 ###################################################
 if (require(adehabitatLT, quietly = TRUE)) {
 sttdf = as(l2, "STTDF")
@@ -559,7 +559,7 @@ print(stplot(sttdf, by="time*id"))
 
 
 ###################################################
-### code chunk number 55: jss816.Rnw:1311-1316
+### code chunk number 55: jss816.Rnw:1305-1310
 ###################################################
 if (require(cshapes, quietly = TRUE)) {
   library(sf)
@@ -569,7 +569,7 @@ if (require(cshapes, quietly = TRUE)) {
 
 
 ###################################################
-### code chunk number 56: jss816.Rnw:1327-1330
+### code chunk number 56: jss816.Rnw:1321-1324
 ###################################################
 if (require(cshapes, quietly = TRUE))
   st = STIDF(geometry(as(cs, "Spatial")), 
@@ -577,7 +577,7 @@ if (require(cshapes, quietly = TRUE))
 
 
 ###################################################
-### code chunk number 57: jss816.Rnw:1334-1338
+### code chunk number 57: jss816.Rnw:1328-1332
 ###################################################
 if (require(cshapes, quietly = TRUE)) {
 pt = SpatialPoints(cbind(7, 52), CRS(proj4string(st)))
@@ -586,14 +586,14 @@ as.data.frame(st[pt,,1:5])
 
 
 ###################################################
-### code chunk number 58: jss816.Rnw:1359-1361 (eval = FALSE)
+### code chunk number 58: jss816.Rnw:1353-1355 (eval = FALSE)
 ###################################################
 ## library(spacetime)
 ## demo(CressieWikle)
 
 
 ###################################################
-### code chunk number 59: jss816.Rnw:1372-1375 (eval = FALSE)
+### code chunk number 59: jss816.Rnw:1366-1369 (eval = FALSE)
 ###################################################
 ## if (require(gstat, quietly = TRUE)) {
 ##   vignette("st")
@@ -601,16 +601,14 @@ as.data.frame(st[pt,,1:5])
 
 
 ###################################################
-### code chunk number 60: jss816.Rnw:1381-1383 (eval = FALSE)
+### code chunk number 60: jss816.Rnw:1375-1377 (eval = FALSE)
 ###################################################
 ## library(spacetime)
 ## vignette("stpg")
 
 
 ###################################################
-### code chunk number 61: jss816.Rnw:1395-1397 (eval = FALSE)
+### code chunk number 61: jss816.Rnw:1389-1391 (eval = FALSE)
 ###################################################
 ## library(spacetime)
 ## vignette("sto")
-
-

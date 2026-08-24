@@ -1,20 +1,20 @@
 ### R code from vignette source 'stpg.Rnw'
 
 ###################################################
-### code chunk number 1: stpg.Rnw:47-48 (eval = FALSE)
+### code chunk number 1: stpg.Rnw:43-44 (eval = FALSE)
 ###################################################
 ## library(RPostgreSQL)
 
 
 ###################################################
-### code chunk number 2: stpg.Rnw:50-52
+### code chunk number 2: stpg.Rnw:46-48
 ###################################################
 library(sp)
 library(spacetime)
 
 
 ###################################################
-### code chunk number 3: stpg.Rnw:62-66
+### code chunk number 3: stpg.Rnw:57-61
 ###################################################
 dbname = "postgis"
 user = "edzer"
@@ -23,7 +23,7 @@ password = "pw"
 
 
 ###################################################
-### code chunk number 4: stpg.Rnw:70-73 (eval = FALSE)
+### code chunk number 4: stpg.Rnw:65-68 (eval = FALSE)
 ###################################################
 ## drv <- dbDriver("PostgreSQL")
 ## con <- dbConnect(drv, dbname=dbname, user=user, password=password,
@@ -31,7 +31,7 @@ password = "pw"
 
 
 ###################################################
-### code chunk number 5: stpg.Rnw:81-85 (eval = FALSE)
+### code chunk number 5: stpg.Rnw:76-80 (eval = FALSE)
 ###################################################
 ## dbRemoveTable(con, "rural_attr")
 ## dbRemoveTable(con, "rural_space")
@@ -40,7 +40,7 @@ password = "pw"
 
 
 ###################################################
-### code chunk number 6: stpg.Rnw:92-102 (eval = FALSE)
+### code chunk number 6: stpg.Rnw:87-97 (eval = FALSE)
 ###################################################
 ## data(air)
 ## rural = STFDF(stations, dates, data.frame(PM10 = as.vector(air)))
@@ -55,13 +55,13 @@ password = "pw"
 
 
 ###################################################
-### code chunk number 7: stpg.Rnw:107-108 (eval = FALSE)
+### code chunk number 7: stpg.Rnw:102-103 (eval = FALSE)
 ###################################################
 ## subset(ogrDrivers(), name == "PostgreSQL")$write
 
 
 ###################################################
-### code chunk number 8: stpg.Rnw:114-118 (eval = FALSE)
+### code chunk number 8: stpg.Rnw:109-113 (eval = FALSE)
 ###################################################
 ## df = data.frame(time = index(rural@time), time_id = 1:nrow(rural@time))
 ## dbWriteTable(con, "rural_time", df)
@@ -70,7 +70,7 @@ password = "pw"
 
 
 ###################################################
-### code chunk number 9: stpg.Rnw:123-127 (eval = FALSE)
+### code chunk number 9: stpg.Rnw:118-122 (eval = FALSE)
 ###################################################
 ## idx = rural@index
 ## names(rural@data) = "pm10" # lower case
@@ -79,7 +79,7 @@ password = "pw"
 
 
 ###################################################
-### code chunk number 10: stpg.Rnw:136-143
+### code chunk number 10: stpg.Rnw:131-138
 ###################################################
 setClass("ST_PG", contains = "ST", 
 	# slots = c(space_table = "character",
@@ -91,7 +91,7 @@ setClass("ST_PG", contains = "ST",
 
 
 ###################################################
-### code chunk number 11: stpg.Rnw:146-154 (eval = FALSE)
+### code chunk number 11: stpg.Rnw:141-149 (eval = FALSE)
 ###################################################
 ## rural_proxy = new("ST_PG", 
 ## 	#ST(rural@sp, rural@time, rural@endTime),
@@ -104,7 +104,7 @@ setClass("ST_PG", contains = "ST",
 
 
 ###################################################
-### code chunk number 12: stpg.Rnw:161-181
+### code chunk number 12: stpg.Rnw:156-176
 ###################################################
 .SqlTime = function(x, j) {
 	stopifnot(is.character(j))
@@ -129,7 +129,7 @@ setClass("ST_PG", contains = "ST",
 
 
 ###################################################
-### code chunk number 13: stpg.Rnw:187-197
+### code chunk number 13: stpg.Rnw:182-192
 ###################################################
 setMethod("[", "ST_PG", function(x, i, j, ... , drop = TRUE) {
 	stopifnot(missing(i) != missing(j)) # either of them present
@@ -144,7 +144,7 @@ setMethod("[", "ST_PG", function(x, i, j, ... , drop = TRUE) {
 
 
 ###################################################
-### code chunk number 14: stpg.Rnw:199-206 (eval = FALSE)
+### code chunk number 14: stpg.Rnw:194-201 (eval = FALSE)
 ###################################################
 ## pm10_20050101 = rural_proxy[, "2005-01-01"]
 ## summary(pm10_20050101)
@@ -156,7 +156,7 @@ setMethod("[", "ST_PG", function(x, i, j, ... , drop = TRUE) {
 
 
 ###################################################
-### code chunk number 15: stpg.Rnw:211-214 (eval = FALSE)
+### code chunk number 15: stpg.Rnw:206-209 (eval = FALSE)
 ###################################################
 ## dim(pm10_NRW)
 ## pm10_NRW = pm10_NRW[T,]
@@ -164,7 +164,7 @@ setMethod("[", "ST_PG", function(x, i, j, ... , drop = TRUE) {
 
 
 ###################################################
-### code chunk number 16: stpg.Rnw:217-220 (eval = FALSE)
+### code chunk number 16: stpg.Rnw:212-215 (eval = FALSE)
 ###################################################
 ## object.size(rural)
 ## object.size(pm10_20050101)
@@ -172,9 +172,7 @@ setMethod("[", "ST_PG", function(x, i, j, ... , drop = TRUE) {
 
 
 ###################################################
-### code chunk number 17: stpg.Rnw:226-228 (eval = FALSE)
+### code chunk number 17: stpg.Rnw:221-223 (eval = FALSE)
 ###################################################
 ## dbDisconnect(con)
 ## dbUnloadDriver(drv)
-
-

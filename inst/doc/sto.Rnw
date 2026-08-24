@@ -62,8 +62,7 @@ of two (matching) raster layers (so, potentially the whole of map
 algebra functions, where two layers are involved).
 
 In the open source arena, with no budgets for English language editing, the
-\href{http://grass.fbk.eu/grass70/manuals/html70_user/v.overlay.html}{Grass
-7.0 documentation} mentions the following:
+Grass 7.0 documentation mentioned the following:
 \begin{quotation}
 {\em {\tt v.overlay} allows the user to overlay two vector area maps. The
 resulting output map has a merged attribute-table. The origin
@@ -203,11 +202,10 @@ class(rural)
 class(DE_NUTS1)
 @
 it provides PM10 daily mean values (taken from
-\href{http://acm.eionet.europa.eu/databases/airbase}{AirBase -
-the European Air quality dataBase}), for Germany, 1998-2009, where
+AirBase - the European Air quality dataBase), for Germany, 1998-2009, where
 only stations classified as {\em rural background} were selected.
 The object {\tt DE\_NUTS1} contains NUTS-1 level state boundaries
-for Germany, downloaded from \href{http://www.gadm.org/}{GADM}.
+for Germany, downloaded from GADM.
 
 \subsection{Spatial aggregation}
 
@@ -340,10 +338,9 @@ are never matched.
 
 \subsection*{References}
 \begin{itemize}
-\item ESRI (2012) ESRI ArcGIS Tutorial. \url{http://webhelp.esri.com/arcgisdesktop/9.2/index.cfm?TopicName=Overlay_analysis}
+\item ESRI (2012) ESRI ArcGIS Tutorial.
 \item Pebesma, 2012. Map overlay and
-spatial aggregation in sp. Vignette in package sp,
-\url{https://cran.r-project.org/web/packages/sp/vignettes/over.pdf}
+spatial aggregation in sp. Vignette in package sp.
 \end{itemize}
 
 \end{document}
